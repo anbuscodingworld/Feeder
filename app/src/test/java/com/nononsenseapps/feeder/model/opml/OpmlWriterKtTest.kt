@@ -221,6 +221,7 @@ class OpmlWriterKtTest {
               <feeder:setting key="pref_openai_key" value="test-api-key"/>
               <feeder:setting key="pref_openai_model_id" value="gpt-4o-mini"/>
               <feeder:setting key="pref_openai_url" value="https://api.openai.com"/>
+              <feeder:setting key="pref_openai_use_deepl_protocol" value="false"/>
               <feeder:setting key="pref_openai_azure_version" value="2023-05-15"/>
               <feeder:setting key="pref_openai_azure_deployment_id" value="test-deployment"/>
               <feeder:setting key="pref_openai_request_timeout_seconds" value="45"/>
@@ -230,6 +231,7 @@ class OpmlWriterKtTest {
               <feeder:setting key="pref_translation_api_key" value="translation-api-key"/>
               <feeder:setting key="pref_translation_api_model_id" value=""/>
               <feeder:setting key="pref_translation_api_url" value="https://api.deepl.com"/>
+              <feeder:setting key="pref_translation_api_use_deepl_protocol" value="true"/>
               <feeder:setting key="pref_translation_api_azure_version" value="2024-06-01"/>
               <feeder:setting key="pref_translation_api_azure_deployment_id" value="translation-deployment"/>
               <feeder:setting key="pref_translation_api_request_timeout_seconds" value="90"/>
@@ -284,6 +286,7 @@ class OpmlWriterKtTest {
                         UserSettings.SETTING_OPENAI_KEY -> "test-api-key"
                         UserSettings.SETTING_OPENAI_MODEL_ID -> "gpt-4o-mini"
                         UserSettings.SETTING_OPENAI_URL -> "https://api.openai.com"
+                        UserSettings.SETTING_OPENAI_USE_DEEPL_PROTOCOL -> "false"
                         UserSettings.SETTING_OPENAI_AZURE_VERSION -> "2023-05-15"
                         UserSettings.SETTING_OPENAI_AZURE_DEPLOYMENT_ID -> "test-deployment"
                         UserSettings.SETTING_OPENAI_REQUEST_TIMEOUT_SECONDS -> "45"
@@ -293,6 +296,7 @@ class OpmlWriterKtTest {
                         UserSettings.SETTING_TRANSLATION_API_KEY -> "translation-api-key"
                         UserSettings.SETTING_TRANSLATION_API_MODEL_ID -> ""
                         UserSettings.SETTING_TRANSLATION_API_URL -> "https://api.deepl.com"
+                        UserSettings.SETTING_TRANSLATION_API_USE_DEEPL_PROTOCOL -> "true"
                         UserSettings.SETTING_TRANSLATION_API_AZURE_VERSION -> "2024-06-01"
                         UserSettings.SETTING_TRANSLATION_API_AZURE_DEPLOYMENT_ID -> "translation-deployment"
                         UserSettings.SETTING_TRANSLATION_API_REQUEST_TIMEOUT_SECONDS -> "90"

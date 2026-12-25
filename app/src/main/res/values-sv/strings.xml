@@ -432,5 +432,5 @@
   <string name="max_feed_items_description">Feeder kommer alltid att behålla åtminstone så många artiklar som finns i flödet</string>
   <string name="battery_optimization_on_description">Android bestämmer när Feeder får lov att synka</string>
   <string name="azure_description">Endast nödvändigt för Azure-specifika modeller</string>
-  <string name="deepl_automatic_endpoint">URL väljs automatiskt med hjälp av nyckeln</string>
+  <string name="deepl_endpoint_description">Bas-URL:en kan ändras för att använda en DeepL-kompatibel tjänst som Proton Translate.</string>
 </resources>

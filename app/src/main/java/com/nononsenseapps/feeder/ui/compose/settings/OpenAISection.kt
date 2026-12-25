@@ -533,13 +533,27 @@ private fun OpenAISectionEdit(
         } else if (showsTranslationEndpoint) {
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                value = provider.endpoint,
+                value = current.baseUrl,
+                placeholder = {
+                    Text(provider.endpoint)
+                },
                 label = {
                     Text(stringResource(R.string.translation_endpoint))
                 },
-                readOnly = true,
-                enabled = false,
-                onValueChange = {},
+                keyboardOptions =
+                    KeyboardOptions.Default.copy(
+                        keyboardType = KeyboardType.Uri,
+                    ),
+                onValueChange = {
+                    onEvent(
+                        OpenAISettingsEvent.UpdateSettings(
+                            current.copy(
+                                baseUrl = it,
+                                useDeepLProtocol = true,
+                            ),
+                        ),
+                    )
+                },
             )
         }
 
@@ -1222,6 +1236,7 @@ internal enum class AIProviderPreset(
                     key = "",
                     modelId = "",
                     baseUrl = "",
+                    useDeepLProtocol = false,
                     azureApiVersion = "",
                     azureDeploymentId = "",
                 )
@@ -1229,6 +1244,7 @@ internal enum class AIProviderPreset(
             OPENAI_COMPATIBLE ->
                 settings.copy(
                     baseUrl = "",
+                    useDeepLProtocol = false,
                     azureApiVersion = "",
                     azureDeploymentId = "",
                 )
@@ -1236,11 +1252,13 @@ internal enum class AIProviderPreset(
             AZURE_OPENAI ->
                 settings.copy(
                     baseUrl = inferAzureBaseUrl(settings),
+                    useDeepLProtocol = false,
                 )
 
             DEEPL ->
                 settings.copy(
                     baseUrl = inferDeepLBaseUrl(settings),
+                    useDeepLProtocol = true,
                     azureApiVersion = "",
                     azureDeploymentId = "",
                     modelId = "",
@@ -1251,6 +1269,7 @@ internal enum class AIProviderPreset(
                     key = "",
                     modelId = "",
                     baseUrl = LOCAL_TRANSLATION_PROVIDER_URL,
+                    useDeepLProtocol = false,
                     azureApiVersion = "",
                     azureDeploymentId = "",
                 )
@@ -1278,6 +1297,7 @@ internal enum class AIProviderPreset(
 
         private fun inferDeepLBaseUrl(settings: OpenAISettings): String =
             when {
+                settings.useDeepLProtocol && settings.baseUrl.isNotBlank() -> settings.baseUrl
                 settings.baseUrl.contains("api-free.deepl.com", ignoreCase = true) -> "https://api-free.deepl.com"
                 settings.key.endsWith(":fx") -> "https://api-free.deepl.com"
                 else -> "https://api.deepl.com"
