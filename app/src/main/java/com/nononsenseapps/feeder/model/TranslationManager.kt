@@ -463,7 +463,14 @@ class TranslationManager(
         val provider =
             when {
                 settings.isLocalTranslation -> "local"
-                settings.isDeepL -> "deepl"
+                settings.isDeepL -> {
+                    val baseUrl = settings.baseUrl.trim().trimEnd('/')
+                    if (baseUrl.contains("deepl.com", ignoreCase = true)) {
+                        "deepl"
+                    } else {
+                        "deepl-${sha256(baseUrl)}"
+                    }
+                }
                 else -> "openai"
             }
         return filePathProvider.cacheDir

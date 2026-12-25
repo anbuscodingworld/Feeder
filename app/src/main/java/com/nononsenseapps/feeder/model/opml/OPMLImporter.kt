@@ -116,6 +116,7 @@ open class OPMLImporter(
             UserSettings.SETTING_OPENAI_KEY,
             UserSettings.SETTING_OPENAI_MODEL_ID,
             UserSettings.SETTING_OPENAI_URL,
+            UserSettings.SETTING_OPENAI_USE_DEEPL_PROTOCOL,
             UserSettings.SETTING_OPENAI_AZURE_VERSION,
             UserSettings.SETTING_OPENAI_AZURE_DEPLOYMENT_ID,
             UserSettings.SETTING_OPENAI_REQUEST_TIMEOUT_SECONDS,
@@ -126,6 +127,7 @@ open class OPMLImporter(
                         UserSettings.SETTING_OPENAI_KEY -> current.copy(key = value)
                         UserSettings.SETTING_OPENAI_MODEL_ID -> current.copy(modelId = value)
                         UserSettings.SETTING_OPENAI_URL -> current.copy(baseUrl = value)
+                        UserSettings.SETTING_OPENAI_USE_DEEPL_PROTOCOL -> current.copy(useDeepLProtocol = value.toBoolean())
                         UserSettings.SETTING_OPENAI_AZURE_VERSION -> current.copy(azureApiVersion = value)
                         UserSettings.SETTING_OPENAI_AZURE_DEPLOYMENT_ID -> current.copy(azureDeploymentId = value)
                         UserSettings.SETTING_OPENAI_REQUEST_TIMEOUT_SECONDS -> current.copy(timeoutSeconds = value.toIntOrNull() ?: 30)
@@ -140,6 +142,7 @@ open class OPMLImporter(
             UserSettings.SETTING_TRANSLATION_API_KEY,
             UserSettings.SETTING_TRANSLATION_API_MODEL_ID,
             UserSettings.SETTING_TRANSLATION_API_URL,
+            UserSettings.SETTING_TRANSLATION_API_USE_DEEPL_PROTOCOL,
             UserSettings.SETTING_TRANSLATION_API_AZURE_VERSION,
             UserSettings.SETTING_TRANSLATION_API_AZURE_DEPLOYMENT_ID,
             UserSettings.SETTING_TRANSLATION_API_REQUEST_TIMEOUT_SECONDS,
@@ -150,6 +153,7 @@ open class OPMLImporter(
                         UserSettings.SETTING_TRANSLATION_API_KEY -> current.copy(key = value)
                         UserSettings.SETTING_TRANSLATION_API_MODEL_ID -> current.copy(modelId = value)
                         UserSettings.SETTING_TRANSLATION_API_URL -> current.copy(baseUrl = value)
+                        UserSettings.SETTING_TRANSLATION_API_USE_DEEPL_PROTOCOL -> current.copy(useDeepLProtocol = value.toBoolean())
                         UserSettings.SETTING_TRANSLATION_API_AZURE_VERSION -> current.copy(azureApiVersion = value)
                         UserSettings.SETTING_TRANSLATION_API_AZURE_DEPLOYMENT_ID -> current.copy(azureDeploymentId = value)
                         UserSettings.SETTING_TRANSLATION_API_REQUEST_TIMEOUT_SECONDS -> current.copy(timeoutSeconds = value.toIntOrNull() ?: 30)

@@ -77,6 +77,47 @@ class OpenAIApiTest {
         }
 
     @Test
+    fun protonTranslateUsesCustomDeepLCompatibleBaseUrl() =
+        runTest {
+            MockWebServer().use { server ->
+                server.enqueue(
+                    MockResponse()
+                        .addHeader("Content-Type", "application/json")
+                        .setBody("""{"translations":[{"detected_source_language":"EN","text":"Hallo"}]}"""),
+                )
+
+                val settings =
+                    OpenAISettings(
+                        baseUrl = server.url("/").toString(),
+                        useDeepLProtocol = true,
+                        key = "proton-key",
+                    )
+                val result =
+                    createTranslationApi().translate(
+                        content = "Hello",
+                        targetLanguage = "DE",
+                        settings = settings,
+                    )
+
+                assertIs<OpenAIApi.TranslationResult.Success>(result)
+                assertTrue(settings.canUseAsTranslationApi)
+                val request = server.takeRequest()
+                assertEquals("/v2/translate", request.path)
+                assertEquals("DeepL-Auth-Key proton-key", request.getHeader("Authorization"))
+            }
+        }
+
+    @Test
+    fun deepLCompatibleTranslateUrlAcceptsFullEndpoint() {
+        val settings =
+            OpenAISettings(
+                baseUrl = "https://translate-api.proton.me/v2/translate/",
+            )
+
+        assertEquals("https://translate-api.proton.me/v2/translate", settings.toDeepLTranslateUrl())
+    }
+
+    @Test
     fun deepLTranslateUsesHtmlTagHandling() =
         runTest {
             MockWebServer().use { server ->

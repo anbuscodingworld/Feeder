@@ -371,7 +371,7 @@ val OpenAISettings.isPerplexity: Boolean
     get() = baseUrl.contains("api.perplexity.ai", ignoreCase = true)
 
 val OpenAISettings.isDeepL: Boolean
-    get() = baseUrl.contains("deepl.com", ignoreCase = true)
+    get() = useDeepLProtocol || baseUrl.contains("deepl.com", ignoreCase = true)
 
 val OpenAISettings.isLocalTranslation: Boolean
     get() = baseUrl == LOCAL_TRANSLATION_PROVIDER_URL
@@ -399,7 +399,8 @@ val OpenAISettings.canUseAsTranslationApi: Boolean
 
 val OpenAISettings.isBlankConfiguration: Boolean
     get() =
-        key.isBlank() &&
+        !useDeepLProtocol &&
+            key.isBlank() &&
             modelId.isBlank() &&
             baseUrl.isBlank() &&
             azureApiVersion.isBlank() &&

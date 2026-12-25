@@ -724,6 +724,25 @@ private fun SettingsSectionDetailPane(
                                             },
                                         ),
                                         SectionItem.TextEntryItem(
+                                            icon = Icons.Rounded.Link,
+                                            title = stringResource(R.string.translation_endpoint),
+                                            value = translationState.settings.baseUrl,
+                                            key = "translation_deepl_endpoint",
+                                            placeholder = AIProviderPreset.DEEPL.endpoint,
+                                            singleLine = true,
+                                            onConfirm = { value ->
+                                                val current =
+                                                    settingsViewModel
+                                                        ?.viewState
+                                                        ?.value
+                                                        ?.translationApiState
+                                                        ?.settings ?: viewState.translationApiState.settings
+                                                val base = if (AIProviderPreset.fromSettings(current) == AIProviderPreset.DEEPL) current else AIProviderPreset.DEEPL.toSettings(current)
+                                                val updated = base.copy(baseUrl = value.trim(), useDeepLProtocol = true)
+                                                if (updated != current) settingsViewModel?.onTranslationApiSettingsEvent(OpenAISettingsEvent.UpdateSettings(updated))
+                                            },
+                                        ),
+                                        SectionItem.TextEntryItem(
                                             icon = Icons.Rounded.Timelapse,
                                             title = stringResource(R.string.time_out),
                                             value = translationState.settings.timeoutSeconds.toString(),
@@ -747,7 +766,7 @@ private fun SettingsSectionDetailPane(
                                             },
                                         ),
                                     ),
-                                description = stringResource(R.string.deepl_automatic_endpoint),
+                                description = stringResource(R.string.deepl_endpoint_description),
                             )
                         }
 
